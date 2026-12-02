@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Registration – CampusHire</title>
+<meta name="description" content="Student profile registration for campus placements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f8;--surface:#fff;--ink:#142033;--muted:#5a6779;--line:#d3dae5;--brand:#0b6e6e;--on-brand:#fff;--brand-soft:#e0f1f0;--err:#b42318;--err-soft:#fdecea;--ok:#15803d;
+--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Figtree","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141d;--surface:#151d29;--ink:#e8edf4;--muted:#9aa7b8;--line:#2a3648;--brand:#3cc4b9;--on-brand:#06201e;--brand-soft:#12312f;--err:#ff8f84;--err-soft:#3a1b18;--ok:#5fd68a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141d;--surface:#151d29;--ink:#e8edf4;--muted:#9aa7b8;--line:#2a3648;--brand:#3cc4b9;--on-brand:#06201e;--brand-soft:#12312f;--err:#ff8f84;--err-soft:#3a1b18;--ok:#5fd68a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:20px 24px}
+.logo{font:700 20px var(--head);letter-spacing:-.01em}
+.logo span{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:8px 24px 56px;display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+h1{font:700 clamp(28px,4vw,40px)/1.1 var(--head);letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:56ch}
+.intro{grid-column:1/-1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.preview{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);padding:24px;text-align:center}
+.avatar{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:700 38px var(--head);overflow:hidden;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--brand)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pname{font:700 22px/1.2 var(--head);margin:0;word-break:break-word}
+.psub{color:var(--muted);margin:4px 0 16px;min-height:1.5em}
+.prows{text-align:left;border-top:1px solid var(--line);margin:0;padding:12px 0 0;font-size:14px}
+.prows div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.prows dt{color:var(--muted)}.prows dd{margin:0;font-weight:600;text-align:right;word-break:break-all}
+form{padding:8px 28px 28px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font:700 18px var(--head);padding:24px 0 12px;width:100%;border-bottom:1px solid var(--line);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.full{grid-column:1/-1}
+label,.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.req{color:var(--err)}
+input[type=text],input[type=number],input[type=email],input[type=tel],select{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 20px,calc(100% - 15px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus-visible,select:focus-visible,.drop:focus-within,button:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.phone{display:flex}
+.phone .cc{display:grid;place-items:center;padding:0 14px;border:1.5px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--bg);color:var(--muted);font-weight:600}
+.phone input{border-radius:0 10px 10px 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;font-weight:500;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:10px 18px;border:1.5px solid var(--line);border-radius:10px}
+.seg input:checked+span{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+.drop{display:flex;align-items:center;gap:16px;padding:14px;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer;margin:0}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop .thumb{width:56px;height:56px;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden;color:var(--muted);flex:none}
+.drop .thumb img{width:100%;height:100%;object-fit:cover}
+.drop b{display:block}.drop small{color:var(--muted);font-weight:400}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.err{display:none;font-size:13px;color:var(--err);margin-top:5px;font-weight:500}
+.bad .err{display:block}
+.bad input[type=text],.bad input[type=number],.bad input[type=email],.bad input[type=tel],.bad select,.bad .drop,.bad .seg span{border-color:var(--err)}
+.good input[type=text],.good input[type=number],.good input[type=email],.good input[type=tel],.good select{border-color:var(--ok)}
+.actions{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+button{font:600 16px var(--body);height:48px;padding:0 26px;border-radius:10px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.note{font-size:13px;color:var(--muted);margin:0 0 0 auto;max-width:34ch}
+.done{padding:48px 28px;text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 16px;font-size:30px}
+.done h2{font:700 28px var(--head);margin:0 0 8px}
+.ref{display:inline-block;margin:12px 0 24px;padding:6px 14px;border-radius:8px;background:var(--bg);font-weight:600;letter-spacing:.04em}
+[hidden]{display:none!important}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.preview{position:static}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}form{padding:4px 18px 22px}.note{margin:0}}
+@media (prefers-reduced-motion:no-preference){input,select{transition:border-color .15s}}
+
+.top button{height:38px;padding:0 16px;font-size:14px}
+.view[hidden]{display:none!important}
+.pv{max-width:760px;margin:0 auto;padding:8px 24px 56px}
+.pvcard{padding:32px;display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start}
+.pvcard .avatar{width:140px;height:140px;margin:0}
+.pvcard h2{font:700 30px/1.15 var(--head);margin:0 0 4px;word-break:break-word}
+.pvcard .sub{color:var(--muted);margin:0 0 20px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:0}
+.kv div{min-width:0}.kv dt{font-size:13px;color:var(--muted)}.kv dd{margin:0;font-weight:600;word-break:break-word}
+.pvact{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.login{max-width:400px;margin:24px auto;padding:28px}
+.login h2{font:700 24px var(--head);margin:0 0 4px}
+.login .field{margin-top:16px}
+.adm{max-width:1200px;margin:0 auto;padding:8px 24px 56px}
+.admhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.admhead h1{margin:0;font-size:clamp(24px,3vw,32px)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:var(--muted)}
+.stat b{display:block;font:700 22px var(--head);color:var(--ink)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input{max-width:320px}
+.src{font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
+td img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+td .ini{width:36px;height:36px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:13px}
+td button{height:32px;padding:0 12px;font-size:13px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;z-index:20}
+@media (max-width:620px){.pvcard{grid-template-columns:1fr;text-align:center}.pvcard .avatar{margin:0 auto}.kv{text-align:left}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="top"><div class="logo">Campus<span>Hire</span></div>
+<button type="button" id="navAdmin">Admin login</button></header>
+
+<div class="view" id="vForm"><main class="wrap">
+<div class="intro"><h1>Create your student profile</h1>
+<p class="lead">Tell us about your degree and the role you want. Recruiters from partner companies use this profile to shortlist candidates.</p></div>
+<aside class="card preview" aria-label="Profile preview">
+<div class="avatar" id="pAvatar"><span id="pInit">?</span></div>
+<p class="pname" id="pName">Your name</p>
+<p class="psub" id="pSub">Profile preview</p>
+<dl class="prows">
+<div><dt>Degree</dt><dd id="pDeg">–</dd></div>
+<div><dt>Preferred role</dt><dd id="pRole">–</dd></div>
+<div><dt>Target company</dt><dd id="pCo">–</dd></div>
+<div><dt>Mobile</dt><dd id="pPh">–</dd></div>
+<div><dt>Email</dt><dd id="pEm">–</dd></div>
+</dl>
+</aside>
+<section class="card" id="panel">
+<form id="f" novalidate>
+<fieldset>
+<legend>Personal details</legend>
+<div class="grid">
+<div class="field full" data-f="name"><label for="name">Full name <span class="req">*</span></label>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="e-name" placeholder="As on your college ID">
+<div class="err" id="e-name" role="alert"></div></div>
+
+<div class="field" data-f="gender"><span class="lbl" id="gl">Gender <span class="req">*</span></span>
+<div class="seg" role="radiogroup" aria-labelledby="gl" aria-describedby="e-gender">
+<label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+<label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+<label><input type="radio" name="gender" value="Other"><span>Other</span></label></div>
+<div class="err" id="e-gender" role="alert"></div></div>
+
+<div class="field" data-f="age"><label for="age">Age <span class="req">*</span></label>
+<input type="number" id="age" name="age" inputmode="numeric" min="18" max="40" aria-describedby="e-age" placeholder="e.g. 22">
+<div class="err" id="e-age" role="alert"></div></div>
+
+<div class="field full" data-f="photo"><span class="lbl">Photo <span class="req">*</span></span>
+<label class="drop" for="photo"><span class="thumb" id="thumb" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+<span><b id="photoName">Upload a passport-size photo</b><small>JPG, PNG or WebP, up to 2 MB</small></span>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="e-photo"></label>
+<div class="err" id="e-photo" role="alert"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Education and career</legend>
+<div class="grid">
+<div class="field" data-f="degree"><label for="degree">Degree <span class="req">*</span></label>
+<select id="degree" name="degree" aria-describedby="e-degree"><option value="">Select degree</option><option>BSc CS</option><option>MSc CS</option><option>BCA</option><option>MCA</option></select>
+<div class="err" id="e-degree" role="alert"></div></div>
+<div class="field" data-f="role"><label for="role">Job role <span class="req">*</span></label>
+<select id="role" name="role" aria-describedby="e-role"><option value="">Select role</option><option>Developer</option><option>Analyst</option><option>Tester</option><option>Software Architect</option></select>
+<div class="err" id="e-role" role="alert"></div></div>
+<div class="field full" data-f="company"><label for="company">Preferred company <span class="req">*</span></label>
+<select id="company" name="company" aria-describedby="e-company"><option value="">Select company</option><option>Wipro</option><option>Zoho</option><option>TCS</option><option>CTS</option></select>
+<div class="err" id="e-company" role="alert"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Contact details</legend>
+<div class="grid">
+<div class="field" data-f="phone"><label for="phone">Mobile number <span class="req">*</span></label>
+<div class="phone"><span class="cc" aria-hidden="true">+91</span>
+<input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" aria-describedby="e-phone h-phone" placeholder="98765 43210"></div>
+<div class="hint" id="h-phone">10 digits, starting with 6, 7, 8 or 9.</div>
+<div class="err" id="e-phone" role="alert"></div></div>
+<div class="field" data-f="email"><label for="email">Email address <span class="req">*</span></label>
+<input type="email" id="email" name="email" autocomplete="email" maxlength="100" aria-describedby="e-email" placeholder="name@example.com">
+<div class="err" id="e-email" role="alert"></div></div>
+</div>
+</fieldset>
+
+<div class="actions">
+<button type="submit" class="primary">Preview profile</button>
+<button type="reset" id="reset">Clear form</button>
+<p class="note">Your details are saved only when you submit on the review page.</p>
+</div>
+</form>
+</section></main></div>
+
+<div class="view" id="vPreview" hidden><div class="pv">
+<h1>Review your profile</h1>
+<p class="lead">Check every detail before you submit. You can still edit or download a copy.</p>
+<section class="card pvcard" aria-label="Profile preview">
+<div class="avatar" id="vAvatar"></div>
+<div><h2 id="vName"></h2><p class="sub" id="vSub"></p>
+<dl class="kv">
+<div><dt>Degree</dt><dd id="vDeg"></dd></div><div><dt>Job role</dt><dd id="vRole"></dd></div>
+<div><dt>Preferred company</dt><dd id="vCo"></dd></div><div><dt>Gender</dt><dd id="vGen"></dd></div>
+<div><dt>Mobile</dt><dd id="vPh"></dd></div><div><dt>Email</dt><dd id="vEm"></dd></div>
+</dl></div></section>
+<div class="pvact">
+<button type="button" class="primary" id="btnSubmit">Submit profile</button>
+<button type="button" id="btnEdit">Edit details</button>
+<button type="button" id="dlHtml">Download profile (PDF)</button>
+</div></div></div>
+
+<div class="view" id="vDone" hidden><div class="pv"><section class="card done">
+<div class="tick" aria-hidden="true">✓</div><h2>Profile submitted</h2>
+<p class="lead" style="margin-inline:auto" id="doneMsg"></p>
+<div class="ref" id="ref"></div><br>
+<button type="button" class="primary" id="dlHtml2">Download profile (PDF)</button>
+<button type="button" id="again">Add another student</button>
+</section></div></div>
+
+<div class="view" id="vLogin" hidden><section class="card login">
+<h2>Admin login</h2><p class="lead" style="margin:4px 0 0">Sign in to view submitted student profiles.</p>
+<form id="lf" novalidate>
+<div class="field" id="lu"><label for="user">Username</label><input type="text" id="user" autocomplete="username"></div>
+<div class="field" id="lp"><label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" style="width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"></div>
+<div class="err" id="lerr" role="alert" style="display:none"></div>
+<div class="actions"><button type="submit" class="primary">Sign in</button><button type="button" id="lback">Back to form</button></div>
+</form></section></div>
+
+<div class="view" id="vAdmin" hidden><div class="adm">
+<div class="admhead"><h1>Submitted profiles</h1>
+<div class="pvact" style="margin:0"><button type="button" id="admRefresh">Refresh</button><button type="button" class="primary" id="admCsv">Download CSV</button><button type="button" id="admOut">Log out</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="tools"><input type="text" id="q" placeholder="Search name, email, company" aria-label="Search profiles"><span class="src" id="src"></span></div>
+<div class="card tbl"><table><thead><tr><th>Photo</th><th>Reference</th><th>Name</th><th>Gender</th><th>Age</th><th>Degree</th><th>Role</th><th>Company</th><th>Mobile</th><th>Email</th><th>Submitted</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="empty" id="empty" hidden>No profiles yet. Submitted profiles appear here.</div></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var photoData="",photoErr="";
+var rules={
+ name:function(){var v=$("name").value.trim();if(!v)return"Enter your full name.";if(!/^[A-Za-z][A-Za-z .'’-]{1,59}$/.test(v))return"Use letters and spaces only, 2 to 60 characters.";return""},
+ gender:function(){return document.querySelector('input[name=gender]:checked')?"":"Select your gender."},
+ age:function(){var v=$("age").value.trim();if(!v)return"Enter your age.";if(!/^\d{2}$/.test(v)||+v<18||+v>40)return"Age must be a whole number between 18 and 40.";return""},
+ photo:function(){return photoErr||(photoData?"":"Upload your photo.")},
+ degree:function(){return $("degree").value?"":"Select your degree."},
+ role:function(){return $("role").value?"":"Select a job role."},
+ company:function(){return $("company").value?"":"Select a company."},
+ phone:function(){var v=$("phone").value;if(!v)return"Enter your mobile number.";if(!/^[6-9]\d{9}$/.test(v))return"Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.";return""},
+ email:function(){var v=$("email").value.trim();if(!v)return"Enter your email address.";if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v)||v.indexOf("..")>-1)return"Enter a valid email address, like name@example.com.";return""}
+};
+function check(k){
+ var msg=rules[k](),w=document.querySelector('[data-f='+k+']');
+ $("e-"+k).textContent=msg;
+ w.classList.toggle("bad",!!msg);
+ w.classList.toggle("good",!msg);
+ var c=w.querySelector("input:not([type=radio]):not([type=file]),select");
+ if(c)c.setAttribute("aria-invalid",msg?"true":"false");
+ return !msg;
+}
+function val(i){return $(i).value.trim()}
+function fmtPh(d){return d.length>5?d.slice(0,5)+" "+d.slice(5):d}
+function initials(n){var p=n.split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p[1]?p[1][0]:"")).toUpperCase():"?"}
+function preview(){
+ var n=val("name"),g=document.querySelector('input[name=gender]:checked'),a=val("age");
+ $("pName").textContent=n||"Your name";
+ $("pSub").textContent=[g&&g.value,a&&a+" years"].filter(Boolean).join(", ")||"Profile preview";
+ $("pDeg").textContent=$("degree").value||"–";
+ $("pRole").textContent=$("role").value||"–";
+ $("pCo").textContent=$("company").value||"–";
+ $("pPh").textContent=$("phone").value?"+91 "+fmtPh($("phone").value):"–";
+ $("pEm").textContent=val("email")||"–";
+ if(!photoData)$("pAvatar").innerHTML="<span>"+initials(n)+"</span>";
+}
+$("phone").addEventListener("input",function(){
+ var d=this.value.replace(/\D/g,"");
+ if(d.length>10&&d.slice(0,2)==="91")d=d.slice(2);
+ if(d.length>10&&d[0]==="0")d=d.slice(1);
+ this.value=d.slice(0,10);
+});
+$("photo").addEventListener("change",function(){
+ var f=this.files[0];photoData="";photoErr="";
+ if(!f){check("photo");return}
+ if(["image/jpeg","image/png","image/webp"].indexOf(f.type)<0)photoErr="Photo must be a JPG, PNG or WebP image.";
+ else if(f.size>2*1024*1024)photoErr="Photo must be 2 MB or smaller.";
+ if(photoErr){this.value="";$("photoName").textContent="Upload a passport-size photo";check("photo");return}
+ var r=new FileReader();
+ r.onload=function(){
+  var im=new Image();
+  im.onload=function(){
+   var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=256;
+   c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);
+   photoData=c.toDataURL("image/jpeg",0.85);
+   $("photoName").textContent=f.name;
+   $("thumb").innerHTML='<img alt="" src="'+photoData+'">';
+   $("pAvatar").innerHTML='<img alt="Your photo" src="'+photoData+'">';
+   check("photo");
+  };
+  im.onerror=function(){photoErr="This image could not be read. Try another photo.";check("photo")};
+  im.src=r.result;
+ };
+ r.readAsDataURL(f);
+});
+Object.keys(rules).forEach(function(k){
+ var w=document.querySelector('[data-f='+k+']');
+ w.addEventListener("focusout",function(e){if(k!=="photo"&&k!=="gender"&&!w.contains(e.relatedTarget))check(k)});
+ w.addEventListener("input",function(){if(w.classList.contains("bad")||w.classList.contains("good"))check(k)});
+ w.addEventListener("change",function(){if(k!=="photo")check(k)});
+});
+$("f").addEventListener("input",preview);
+$("f").addEventListener("change",preview);
+function clearAll(){
+ current=null;
+ $("f").reset();photoData="";photoErr="";
+ $("photoName").textContent="Upload a passport-size photo";
+ $("thumb").innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+ document.querySelectorAll(".field").forEach(function(w){w.classList.remove("bad","good")});
+ setTimeout(preview,0);
+}
+$("reset").addEventListener("click",function(){setTimeout(clearAll,0)});
+
+
+var current=null,isAdmin=false,rows=[];
+var LS="campushire_students";
+var VIEWS=["vForm","vPreview","vDone","vLogin","vAdmin"];
+function show(id){VIEWS.forEach(function(v){$(v).hidden=v!==id});$("navAdmin").textContent=isAdmin?"Dashboard":"Admin login";window.scrollTo(0,0)}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3200)}
+function ini(n){return initials(n)}
+function ph(p){return "+91 "+fmtPh(p)}
+function build(){
+ return{ref:"CH-"+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).toUpperCase().slice(2,4),
+  name:val("name").replace(/\s+/g," "),gender:document.querySelector("input[name=gender]:checked").value,age:+val("age"),
+  degree:$("degree").value,role:$("role").value,company:$("company").value,phone:$("phone").value,email:val("email"),
+  photo:photoData,createdAt:Date.now()};
+}
+function fillPreview(r){
+ $("vName").textContent=r.name;$("vSub").textContent=r.gender+", "+r.age+" years";
+ $("vDeg").textContent=r.degree;$("vRole").textContent=r.role;$("vCo").textContent=r.company;
+ $("vGen").textContent=r.gender;$("vPh").textContent=ph(r.phone);$("vEm").textContent=r.email;
+ var a=$("vAvatar");a.textContent="";
+ if(okPhoto(r.photo)){var i=new Image();i.alt="Photo of "+r.name;i.src=r.photo;a.appendChild(i)}else a.textContent=ini(r.name);
+}
+function okPhoto(p){return typeof p==="string"&&p.indexOf("data:image/jpeg;base64,")===0}
+$("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var first=null;
+ Object.keys(rules).forEach(function(k){if(!check(k)&&!first)first=k});
+ if(first){var w=document.querySelector('[data-f='+first+']');var t=w.querySelector("input,select");t&&t.focus();w.scrollIntoView({block:"center"});return}
+ current=build();fillPreview(current);show("vPreview");
+});
+$("btnEdit").addEventListener("click",function(){show("vForm")});
+
+/* ---- downloads ---- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function save(name,data){
+ var type=/\.pdf$/.test(name)?"application/pdf":"text/csv;charset=utf-8";
+ var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement("a");
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("Downloading "+name);
+}
+function cell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+var COLS=[["Reference","ref"],["Name","name"],["Gender","gender"],["Age","age"],["Degree","degree"],["Job role","role"],["Company","company"],["Mobile","phone"],["Email","email"],["Submitted","createdAt"]];
+function csv(list){
+ var out=[COLS.map(function(c){return cell(c[0])}).join(",")];
+ list.forEach(function(r){out.push(COLS.map(function(c){
+  var v=r[c[1]];
+  if(c[1]==="createdAt")v=r.submittedAt||(new Date(v).toISOString().replace("T"," ").slice(0,19)+" UTC");
+  return cell(v)}).join(","))});
+ return "\ufeff"+out.join("\r\n");
+}
+function makePdf(r){
+ var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ var d=new J({unit:"mm",format:"a4"}),W=210,y=46;
+ d.setFillColor(11,110,110);d.rect(0,0,W,28,"F");
+ d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(18);d.text("CampusHire",20,17);
+ d.setFont("helvetica","normal");d.setFontSize(11);d.text("Student profile",W-20,17,{align:"right"});
+ if(okPhoto(r.photo)){try{d.addImage(r.photo,"JPEG",20,y,38,38)}catch(e){}d.setDrawColor(11,110,110);d.setLineWidth(.6);d.rect(20,y,38,38)}
+ d.setTextColor(20,32,51);d.setFont("helvetica","bold");d.setFontSize(22);
+ var nm=d.splitTextToSize(r.name,W-86);d.text(nm,66,y+10);
+ d.setFont("helvetica","normal");d.setFontSize(12);d.setTextColor(90,103,121);
+ d.text(r.gender+", "+r.age+" years",66,y+12+nm.length*8);
+ y+=56;
+ [["Degree",r.degree],["Job role",r.role],["Preferred company",r.company],["Mobile","+91 "+fmtPh(r.phone)],["Email",r.email]].forEach(function(x){
+  d.setDrawColor(211,218,229);d.setLineWidth(.3);d.line(20,y-6,W-20,y-6);
+  d.setFont("helvetica","normal");d.setFontSize(11);d.setTextColor(90,103,121);d.text(x[0],20,y);
+  d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(20,32,51);
+  var v=d.splitTextToSize(String(x[1]),W-95);d.text(v,75,y);y+=8+(v.length-1)*5.5+6;
+ });
+ d.line(20,y-6,W-20,y-6);
+ d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(90,103,121);
+ d.text("Reference "+r.ref+"   Generated "+new Date(r.createdAt).toLocaleDateString("en-IN",{dateStyle:"medium"}),20,282);
+ return d.output("arraybuffer");
+}
+function dlPdf(){
+ if(!current)return;
+ var b=makePdf(current);
+ if(!b){toast("The PDF tool did not load. Check your connection and try again.");return}
+ save(slug(current)+"-profile.pdf",b);
+}
+function slug(r){return r.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"student"}
+$("dlHtml").addEventListener("click",dlPdf);
+$("dlHtml2").addEventListener("click",dlPdf);
+
+/* ---- Google Sheets backend (Apps Script web app) ---- */
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxZBQ_Xq46WjtItyiQDgk9Vil4D_q1o2eebv9Y4z9kTskCxEeMpPRjZO36x0KvcrQHI_w/exec";
+var creds=null;
+function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL)}
+async function api(payload){
+ if(!configured())throw new Error("not_configured");
+ var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},25000);
+ try{
+  var res=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctl.signal});
+  return await res.json();
+ }finally{clearTimeout(t)}
+}
+$("btnSubmit").addEventListener("click",async function(){
+ var b=this;b.disabled=true;b.textContent="Submitting…";
+ var msg="";
+ try{
+  var j=await api({action:"submit",record:current});
+  if(!j.ok)msg=j.error||"The server rejected this profile.";
+ }catch(e){msg=e.message==="not_configured"?"The portal is not connected to Google Sheets yet.":"Could not reach the server. Check your connection and try again."}
+ b.disabled=false;b.textContent="Submit profile";
+ if(msg){toast(msg);return}
+ $("ref").textContent="Reference "+current.ref;
+ $("doneMsg").textContent=current.name+", your profile for "+current.role+" roles at "+current.company+" is submitted. We will contact you on "+ph(current.phone)+" and "+current.email+".";
+ show("vDone");
+});
+$("again").addEventListener("click",function(){clearAll();show("vForm");$("name").focus()});
+
+/* ---- admin: credentials are checked by the server, never stored in this page ---- */
+function lerr(m){var x=$("lerr");x.textContent=m;x.style.display="block"}
+$("navAdmin").addEventListener("click",function(){if(isAdmin){show("vAdmin")}else{show("vLogin");$("user").focus()}});
+$("lback").addEventListener("click",function(){show("vForm")});
+$("lf").addEventListener("submit",async function(e){
+ e.preventDefault();
+ var btn=this.querySelector(".primary");btn.disabled=true;btn.textContent="Signing in…";
+ var u=$("user").value.trim(),p=$("pass").value;
+ try{
+  var j=await api({action:"list",user:u,pass:p});
+  if(j.ok){creds={user:u,pass:p};rows=j.rows;isAdmin=true;$("lerr").style.display="none";$("pass").value="";show("vAdmin");render()}
+  else lerr(j.error==="unauthorized"?"Incorrect username or password.":"Could not sign in. Try again.");
+ }catch(err){lerr(err.message==="not_configured"?"The portal is not connected to Google Sheets yet.":"Could not reach the server. Check your connection and try again.")}
+ btn.disabled=false;btn.textContent="Sign in";
+});
+$("admOut").addEventListener("click",function(){isAdmin=false;creds=null;rows=[];$("user").value="";$("pass").value="";show("vForm");toast("Logged out")});
+$("admRefresh").addEventListener("click",async function(){
+ if(!creds)return;this.disabled=true;
+ try{var j=await api({action:"list",user:creds.user,pass:creds.pass});if(j.ok){rows=j.rows;render();toast("Updated")}else toast("Could not refresh.")}
+ catch(e){toast("Could not reach the server.")}
+ this.disabled=false;
+});
+$("admCsv").addEventListener("click",function(){var l=filtered();if(!l.length){toast("No profiles to download.");return}save("student-profiles.csv",csv(l))});
+$("q").addEventListener("input",render);
+function filtered(){
+ var q=$("q").value.trim().toLowerCase();
+ return q?rows.filter(function(r){return[r.name,r.email,r.company,r.degree,r.role,r.ref].join(" ").toLowerCase().indexOf(q)>-1}):rows.slice();
+}
+function td(tr,txt){var c=document.createElement("td");c.textContent=txt;tr.appendChild(c);return c}
+function render(){
+ var l=filtered(),tb=$("rows");tb.textContent="";
+ $("src").textContent="Source: Google Sheet";
+ var cnt={};rows.forEach(function(r){cnt[r.degree]=(cnt[r.degree]||0)+1});
+ var st=$("stats");st.textContent="";
+ function stat(n,lab){var d=document.createElement("div");d.className="stat";var b=document.createElement("b");b.textContent=n;d.appendChild(b);d.appendChild(document.createTextNode(lab));st.appendChild(d)}
+ stat(rows.length,"Total profiles");["BSc CS","MSc CS","BCA","MCA"].forEach(function(k){stat(cnt[k]||0,k)});
+ $("empty").hidden=l.length>0;
+ l.forEach(function(r){
+  var tr=document.createElement("tr"),c=document.createElement("td");
+  if(/^https:\/\/(drive|docs)\.google\.com\//.test(r.photo)){var a=document.createElement("a");a.href=r.photo;a.target="_blank";a.rel="noopener noreferrer";a.textContent="View";c.appendChild(a)}else c.textContent="–";
+  tr.appendChild(c);
+  td(tr,r.ref);td(tr,r.name);td(tr,r.gender);td(tr,r.age);td(tr,r.degree);td(tr,r.role);td(tr,r.company);td(tr,ph(String(r.phone||"")));td(tr,r.email);td(tr,r.submittedAt);
+  tb.appendChild(tr);
+ });
+}
+})();
+</script>
+</body>
+</html>
