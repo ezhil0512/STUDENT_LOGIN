@@ -407,13 +407,20 @@ $("dlHtml2").addEventListener("click",dlPdf);
 /* ---- Google Sheets backend (Apps Script web app) ---- */
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxZBQ_Xq46WjtItyiQDgk9Vil4D_q1o2eebv9Y4z9kTskCxEeMpPRjZO36x0KvcrQHI_w/exec";
 var creds=null;
+function netMsg(e){
+ if(e.message==="not_configured")return"The portal is not connected to Google Sheets yet.";
+ if(e.message==="bad_response")return"Google script did not return data. Deploy it as a Web app with access set to Anyone, then use the new /exec URL.";
+ return"Could not reach the server. Check your connection and try again.";
+}
 function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SCRIPT_URL)}
 async function api(payload){
  if(!configured())throw new Error("not_configured");
  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},25000);
  try{
   var res=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctl.signal});
-  return await res.json();
+  var txt=await res.text(),j;
+  try{j=JSON.parse(txt)}catch(e){throw new Error("bad_response")}
+  return j;
  }finally{clearTimeout(t)}
 }
 $("btnSubmit").addEventListener("click",async function(){
@@ -422,7 +429,7 @@ $("btnSubmit").addEventListener("click",async function(){
  try{
   var j=await api({action:"submit",record:current});
   if(!j.ok)msg=j.error||"The server rejected this profile.";
- }catch(e){msg=e.message==="not_configured"?"The portal is not connected to Google Sheets yet.":"Could not reach the server. Check your connection and try again."}
+ }catch(e){msg=netMsg(e)}
  b.disabled=false;b.textContent="Submit profile";
  if(msg){toast(msg);return}
  $("ref").textContent="Reference "+current.ref;
@@ -443,7 +450,7 @@ $("lf").addEventListener("submit",async function(e){
   var j=await api({action:"list",user:u,pass:p});
   if(j.ok){creds={user:u,pass:p};rows=j.rows;isAdmin=true;$("lerr").style.display="none";$("pass").value="";show("vAdmin");render()}
   else lerr(j.error==="unauthorized"?"Incorrect username or password.":"Could not sign in. Try again.");
- }catch(err){lerr(err.message==="not_configured"?"The portal is not connected to Google Sheets yet.":"Could not reach the server. Check your connection and try again.")}
+ }catch(err){lerr(netMsg(err))}
  btn.disabled=false;btn.textContent="Sign in";
 });
 $("admOut").addEventListener("click",function(){isAdmin=false;creds=null;rows=[];$("user").value="";$("pass").value="";show("vForm");toast("Logged out")});
